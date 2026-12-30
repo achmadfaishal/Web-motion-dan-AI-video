@@ -1,7 +1,7 @@
 /* Hero scene: me in the middle facing forward, my videos circling, and loose cubes in the light.
    One world unit is one CSS pixel at z = 0, so the scene lines up with the page.
    The videos come from the list in index.html (#works): edit that list, not this file. */
-import * as THREE from './vendor/three.min.js';
+import * as THREE from './lib/three.min.js';
 import { makePerson } from './person.js';
 
 const hero = document.getElementById('hero');
@@ -30,7 +30,7 @@ function start() {
   const loader = new THREE.TextureLoader();
   const pointer = { x: 0, y: 0, inside: false, ndc: new THREE.Vector2() };
   const mix = (a, b, t) => a + (b - a) * t;
-  let W = 0, H = 0, camZ = 1, clock = 0, born = 0, last = 0, running = false;
+  let W = 0, H = 0, camZ = 1, clock = 0, last = 0, running = false;
 
   const key = new THREE.DirectionalLight('#ffffff', 1.4);
   key.position.set(-300, 400, 500);
@@ -46,7 +46,13 @@ function start() {
   rig.add(halo, shade, ring);
   const cards = works.map(makeCard);
   let me = null;
-  makePerson('media/me.webp').then((p) => { me = p; rig.add(p.group); born = clock; if (!running) draw(1 / 60); }).catch(() => {});
+  makePerson(document.getElementById('me-photo')).then((p) => {
+    me = p;
+    rig.add(p.group);
+    draw(1 / 60);
+    hero.classList.add('is-live'); // fades out the plain photo that stood in until now
+    startVideos();
+  }).catch(startVideos);
 
   /* ---------- Shapes ---------- */
   function roundRect(w, h, r) {
@@ -62,9 +68,9 @@ function start() {
     for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / w + 0.5, p.getY(i) / h + 0.5);
     return g;
   }
-  function videoTexture(src, onReady) {
+  function videoTexture(onReady) {
     const v = document.createElement('video');
-    Object.assign(v, { src, muted: true, loop: true, playsInline: true, preload: 'auto' });
+    Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'auto' });
     v.addEventListener('playing', () => {
       const t = new THREE.VideoTexture(v);
       t.colorSpace = THREE.SRGBColorSpace;
@@ -89,10 +95,18 @@ function start() {
       if (!face.material.map) show(t);
       if (!running) draw(1 / 60);
     });
-    const video = el.dataset.loop && !calm ? videoTexture(el.dataset.loop, show) : null;
+    const video = el.dataset.loop && !calm ? videoTexture(show) : null;
     face.userData.card = i;
     rig.add(group);
     return { el, group, face, frame, video, wide, angle: (i / works.length) * Math.PI * 2, lift: 0, focused: false };
+  }
+
+  // Posters show first. The moving versions load one after another, once I am on screen.
+  function startVideos() {
+    cards.filter((c) => c.video).forEach((c, i) => setTimeout(() => {
+      c.video.src = c.el.dataset.loop;
+      if (running) c.video.play().catch(() => {});
+    }, 250 + i * 200));
   }
 
   function makeRing() {
@@ -138,7 +152,7 @@ function start() {
       if (Math.random() > Math.exp(-(((d - 0.86) * 4) ** 2))) continue;
       if (zones.some((z) => x > z[0] && x < z[2] && y > z[1] && y < z[3])) continue;
       const z = -260 - Math.random() * 320, k = (camZ - z) / camZ; // k keeps it under the same screen point
-      const c = { hx: (x - W / 2) * k, hy: (H / 2 - y) * k, hz: z, size: (big ? 9 : 6) + Math.random() * (big ? 8 : 5), wait: Math.random() * 0.8, bob: 3 + Math.random() * 7, phase: Math.random() * 6.28, k, vx: 0, vy: 0, vz: 0 };
+      const c = { hx: (x - W / 2) * k, hy: (H / 2 - y) * k, hz: z, size: (big ? 9 : 6) + Math.random() * (big ? 8 : 5), wait: Math.random() * 0.25, bob: 3 + Math.random() * 7, phase: Math.random() * 6.28, k, vx: 0, vy: 0, vz: 0 };
       c.x = c.hx; c.y = calm || clock > 2 ? c.hy : -H * 0.8; c.z = c.hz;
       list.push(c);
     }
@@ -231,16 +245,15 @@ function start() {
       fire.position.x = Math.cos(clock * 0.4) * 420;
     }
 
-    const enter = calm ? 1 : Math.min(1, clock / 1.3), grown = 1 - (1 - enter) ** 3;
+    const enter = calm ? 1 : Math.min(1, clock / 0.7), grown = 1 - (1 - enter) ** 3;
     spin += ((hot === -1 || drag ? SPEED : 0) - spin) * ease;
     push *= Math.exp(-2.2 * dt);
     const turn = calm ? 0 : (spin + push) * dt;
 
     lift += ((hot === 'me' ? 1 : 0) - lift) * snap;
     if (me) {
-      const m = calm ? 1 : 1 - (1 - Math.min(1, (clock - born) / 1.1)) ** 3;
-      me.group.scale.setScalar(tall * (0.84 + m * 0.28 + lift * 0.03));
-      me.group.position.set(0, tall * (0.012 * m - 0.12 * (1 - m)) + (calm ? 0 : Math.sin(clock * 0.9) * 3), tall * 0.05);
+      me.group.scale.setScalar(tall * (1.12 + lift * 0.03));
+      me.group.position.set(0, tall * 0.012 + (calm ? 0 : Math.sin(clock * 0.9) * 3), tall * 0.05);
     }
 
     cards.forEach((c, i) => {
@@ -309,7 +322,7 @@ function start() {
   if (!calm) new IntersectionObserver(([e]) => {
     const was = running;
     running = e.isIntersecting;
-    cards.forEach((c) => { if (c.video) running ? c.video.play().catch(() => {}) : c.video.pause(); });
+    cards.forEach((c) => { if (c.video?.src) running ? c.video.play().catch(() => {}) : c.video.pause(); });
     if (running && !was) { last = performance.now(); requestAnimationFrame(loop); }
   }).observe(hero);
 

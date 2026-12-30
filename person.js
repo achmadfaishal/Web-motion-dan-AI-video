@@ -1,16 +1,14 @@
 /* Turns a cut-out photo (transparent background) into a relief that catches light.
    Depth comes from the outline: the further a point is from the edge, the more it bulges,
    plus a rounder head and a nose. The result is 1 unit tall and centred on its box. */
-import * as THREE from './vendor/three.min.js';
+import * as THREE from './lib/three.min.js';
 
 const CELL = 5;                                         // photo pixels per grid cell
 const BULGE = 24;                                       // half thickness of the body, in cells
 const HEAD = { x: 405, y: 118, rx: 92, ry: 112, up: 7 }; // in photo pixels, `up` in cells
 const NOSE = { x: 398, y: 124, r: 13, up: 4 };
 
-export async function makePerson(url) {
-  const img = new Image();
-  img.src = url;
+export async function makePerson(img) {
   await img.decode();
   const W = img.naturalWidth, H = img.naturalHeight;
   const gw = Math.ceil(W / CELL) + 1, gh = Math.ceil(H / CELL) + 1;

@@ -10,6 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Pixelify+Sans&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="preload" as="image" type="image/webp" href="media/me.webp" fetchpriority="high" />
+  <link rel="modulepreload" href="hero.js" />
+  <link rel="modulepreload" href="person.js" />
+  <link rel="modulepreload" href="lib/three.min.js" />
 </head>
 <body>
   <a class="skip" href="#ads">Skip to the work</a>
@@ -42,7 +46,7 @@
         <a class="btn btn--main" href="#ads">Watch the work <span class="btn__arrow"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
       </div>
       <div class="hero__stage" id="stage">
-        <img class="hero__still" src="media/me.webp" width="941" height="1672" alt="Achmad Faishal in a black T-shirt and light jeans" />
+        <img class="hero__still" id="me-photo" fetchpriority="high" src="media/me.webp" width="941" height="1672" alt="Achmad Faishal in a black T-shirt and light jeans" />
         <button class="hero__key" id="reel-button" type="button" data-video="media/reel.mp4" data-title="Portfolio reel" data-note="Motion graphics, 38 seconds">Play the portfolio reel</button>
         <!-- The videos that circle me. Add, remove or reorder them here. -->
         <ul class="hero__works" id="works">
@@ -68,7 +72,7 @@
 
       <button class="card card--a" type="button" data-video="media/chitato.mp4" data-title="Chitato, roast beef flavour" data-note="Concept ad, 18 seconds">
         <span class="card__lift">
-          <span class="card__media"><img src="media/chitato.jpg" width="1080" height="1920" alt="A man bites a chip beside a bag of Chitato" /></span>
+          <span class="card__media"><img src="media/chitato.jpg" width="1080" height="1920" loading="lazy" alt="A man bites a chip beside a bag of Chitato" /></span>
           <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
         </span>
         <span class="card__title">Chitato, roast beef flavour</span><span class="card__note">Concept ad, 18 seconds</span>
@@ -76,7 +80,7 @@
 
       <button class="card card--b" type="button" data-video="media/burger.mp4" data-title="Burger King, flame grilled" data-note="Concept ad, 19 seconds">
         <span class="card__lift">
-          <span class="card__media"><img src="media/burger.jpg" width="1080" height="1920" alt="A burger in front of flames" /></span>
+          <span class="card__media"><img src="media/burger.jpg" width="1080" height="1920" loading="lazy" alt="A burger in front of flames" /></span>
           <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
         </span>
         <span class="card__title">Burger King, flame grilled</span><span class="card__note">Concept ad, 19 seconds</span>
@@ -133,7 +137,7 @@
           </button>
           <button class="card" type="button" data-yt="_yMmTQhDOtA" data-title="The guest who complains" data-note="2.3M views">
             <span class="card__lift">
-              <span class="card__media"><img src="media/anim/_yMmTQhDOtA.jpg" width="540" height="960" loading="lazy" alt="A cartoon boy in a red cap smirks" /></span>
+              <span class="card__media"><img src="media/anim/guest.jpg" width="540" height="960" loading="lazy" alt="A cartoon boy in a red cap smirks" /></span>
               <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
             </span>
             <span class="card__title">The guest who complains</span><span class="card__note">2.3M views</span>
@@ -152,7 +156,7 @@
         <div class="series__grid">
           <button class="card" type="button" data-yt="_3u4IYDROMA" data-title="Seblak in old France" data-note="36K views">
             <span class="card__lift">
-              <span class="card__media"><img src="media/anim/_3u4IYDROMA.jpg" width="540" height="960" loading="lazy" alt="A hooded man surrounded by a shocked crowd" /></span>
+              <span class="card__media"><img src="media/anim/seblak.jpg" width="540" height="960" loading="lazy" alt="A hooded man surrounded by a shocked crowd" /></span>
               <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
             </span>
             <span class="card__title">Seblak in old France</span><span class="card__note">36K views</span>
