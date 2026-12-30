@@ -67,9 +67,9 @@ document.querySelectorAll('button[data-video], button[data-yt]').forEach((b) => 
   document.body.style.overflow = 'hidden';
   if (!yt) film.play().catch(() => {});
 }));
-document.getElementById('player-close').addEventListener('click', () => player.close());
-player.addEventListener('click', (e) => { if (e.target === player) player.close(); });
-player.addEventListener('close', () => {
+document.getElementById('player-close')?.addEventListener('click', () => player.close());
+player?.addEventListener('click', (e) => { if (e.target === player) player.close(); });
+player?.addEventListener('close', () => {
   film.pause();
   film.removeAttribute('src');
   film.load();
@@ -89,8 +89,8 @@ toggle.addEventListener('click', () => setMenu(!menu.classList.contains('is-open
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) { setMenu(false); toggle.focus(); } });
 
-/* Mark the section in view */
-const links = [...menu.querySelectorAll('a')];
+/* Mark the section in view (links that point to a section of this page) */
+const links = [...menu.querySelectorAll('a[href^="#"]')];
 const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
   const link = links.find((a) => a.hash === `#${e.target.id}`);
   if (e.isIntersecting) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
@@ -118,5 +118,7 @@ function paintPixels() {
     g.fillRect(x, y, cell - 2, cell - 2);
   }
 }
-new ResizeObserver(paintPixels).observe(contact);
-document.fonts?.ready.then(paintPixels);
+if (contact) {
+  new ResizeObserver(paintPixels).observe(contact);
+  document.fonts?.ready.then(paintPixels);
+}

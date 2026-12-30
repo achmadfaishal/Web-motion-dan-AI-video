@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact and CV, Achmad Faishal</title>
+  <meta name="description" content="Send Achmad Faishal a brief for an AI video, ad or motion project, and download his CV." />
+  <meta name="theme-color" content="#070708" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Pixelify+Sans&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+</head>
+<body>
+  <a class="skip" href="#write">Skip to the form</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 36 36"><path d="M12 18h12M19 13l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <a class="nav__name" href="index.html" aria-label="Achmad Faishal, back to the home page"><i>A</i>chmad <i>F</i>aishal</a>
+    <nav class="nav__links" id="menu" aria-label="Main">
+      <a href="index.html#ads">Ads &amp; motion</a>
+      <a href="index.html#animation">Animation</a>
+      <a href="index.html#talking-head">Talking head</a>
+      <a href="index.html#process">Process</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <a class="btn btn--quiet nav__cta" href="#cv">My CV</a>
+    <button class="btn btn--quiet nav__toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+
+  <main id="top">
+    <section class="write" id="write">
+      <div class="write__intro">
+        <h1 aria-label="What are we making?"><span aria-hidden="true">Wha<i>t</i> are<br />we <i>m</i>aki<i>n</i>g?</span></h1>
+        <p>Tell me the product or the idea, how long the video should be, and when you need it. I usually reply within 1 to 2 days.</p>
+        <ul class="write__links">
+          <li><a href="mailto:achmadfaishal48@gmail.com">achmadfaishal48@gmail.com</a></li>
+          <li><a href="https://www.youtube.com/@TinyFabelWorld" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://www.tiktok.com/@fakta_unik65" target="_blank" rel="noopener">TikTok @fakta_unik65</a></li>
+          <li><a href="https://www.tiktok.com/@motivation.clip21" target="_blank" rel="noopener">TikTok @motivation.clip21</a></li>
+          <li><a href="https://www.linkedin.com/in/achmad-faishal-7527b93b8" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/faisallyaa" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <form id="brief" novalidate>
+          <div class="field">
+            <label for="f-name">Name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="f-name-err" />
+            <p class="field__error" id="f-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required aria-describedby="f-email-err" />
+            <p class="field__error" id="f-email-err"></p>
+          </div>
+          <fieldset class="field field--full">
+            <legend>What do you need?</legend>
+            <div class="picks">
+              <label><input type="radio" name="topic" value="Product ad" checked /><span>Product ad</span></label>
+              <label><input type="radio" name="topic" value="Animation" /><span>Animation</span></label>
+              <label><input type="radio" name="topic" value="Talking-head clip" /><span>Talking-head clip</span></label>
+              <label><input type="radio" name="topic" value="Motion graphics" /><span>Motion graphics</span></label>
+              <label><input type="radio" name="topic" value="Something else" /><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <div class="field field--full">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="6" maxlength="1500" required aria-describedby="f-message-err f-message-help"></textarea>
+            <p class="field__error" id="f-message-err"></p>
+            <p class="field__help" id="f-message-help"><span id="f-count">0</span> of 1500 characters</p>
+          </div>
+          <!-- Spam trap: people never see this field -->
+          <div class="trap" aria-hidden="true"><label>Leave this empty <input id="f-trap" name="_honey" type="text" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="field--full panel__send">
+            <button class="btn btn--main" type="submit" id="send"><span id="send-label">Send message</span> <span class="btn__arrow"><svg aria-hidden="true"><use href="#arrow"/></svg></span></button>
+            <p class="field__help">Your message goes to my inbox through FormSubmit.</p>
+          </div>
+        </form>
+
+        <div class="panel__state" id="sent" tabindex="-1" hidden>
+          <h2>Message sent</h2>
+          <p>Thanks, <span id="sent-name"></span>. I will reply to <span id="sent-email"></span>.</p>
+          <button class="btn btn--quiet" type="button" id="again">Write another message</button>
+        </div>
+
+        <div class="panel__state" id="failed" tabindex="-1" hidden>
+          <h2>It did not go through</h2>
+          <p>Your message is still here. Send it yourself with one of these, everything is already filled in.</p>
+          <div class="panel__row">
+            <a class="btn btn--quiet" id="via-gmail" href="#" target="_blank" rel="noopener">Open in Gmail</a>
+            <a class="btn btn--quiet" id="via-app" href="#">Open email app</a>
+            <button class="btn btn--quiet" type="button" id="via-copy">Copy message</button>
+          </div>
+          <p class="field__help" id="copy-status" role="status"></p>
+          <button class="btn btn--quiet" type="button" id="back">Back to the form</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ads cv" id="cv">
+      <img class="cv__sheet" src="cv/cv-preview.jpg?v=2" width="1000" height="1414" loading="lazy" alt="One-page CV of Achmad Faishal, AI video creator" />
+      <div class="ads__text">
+        <h2 aria-label="My CV"><span aria-hidden="true">M<i>y</i> C<i>V</i></span></h2>
+        <p>One page about my video work: the channel, the ads, the clips, and what I can do for you.</p>
+        <div class="cv__row">
+          <a class="btn btn--quiet" href="cv/Achmad-Faishal-CV-AI-Video.pdf?v=2" download>Download PDF</a>
+          <a class="btn btn--line" href="cv/Achmad-Faishal-CV-AI-Video.pdf?v=2" target="_blank" rel="noopener">Read it here</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Achmad Faishal</p>
+    <a href="index.html">Back to the work</a>
+  </footer>
+
+  <script type="module" src="page.js?v=3"></script>
+  <script type="module" src="contact.js?v=1"></script>
+</body>
+</html>
