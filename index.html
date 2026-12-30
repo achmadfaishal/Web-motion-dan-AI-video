@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Achmad Faishal, AI Video & Motion</title>
+  <meta name="description" content="Short videos, product ads and motion graphics made with AI by Achmad Faishal." />
+  <meta name="theme-color" content="#070708" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Pixelify+Sans&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#ads">Skip to the work</a>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 44 44"><path d="M16 13h4v3h4v3h4v6h-4v3h-4v3h-4z" fill="currentColor"/></symbol>
+    <symbol id="arrow" viewBox="0 0 36 36"><path d="M12 18h12M19 13l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <a class="nav__name" href="#top" aria-label="Achmad Faishal, back to top"><i>A</i>chmad <i>F</i>aishal</a>
+    <nav class="nav__links" id="menu" aria-label="Main">
+      <a href="#ads">Ads &amp; motion</a>
+      <a href="#animation">Animation</a>
+      <a href="#talking-head">Talking head</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn--quiet nav__cta" href="#contact">Send a brief</a>
+    <button class="btn btn--quiet nav__toggle" type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <canvas class="hero__canvas" id="scene" aria-hidden="true"></canvas>
+      <div class="hero__text" id="hero-text">
+        <h1 aria-label="AI video and motion"><span aria-hidden="true">A<i>I</i> V<i>I</i>DEO<br />&amp; MO<i>T</i>I<i>O</i>N</span></h1>
+        <p>I write, generate, voice and edit short videos with AI. The most watched one has 2.6 million views.</p>
+        <a class="btn btn--main" href="#ads">Watch the work <span class="btn__arrow"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      </div>
+      <div class="hero__stage" id="stage">
+        <img class="hero__still" src="media/me.webp" width="941" height="1672" alt="Achmad Faishal in a black T-shirt and light jeans" />
+        <button class="hero__key" id="reel-button" type="button" data-video="media/reel.mp4" data-title="Portfolio reel" data-note="Motion graphics, 38 seconds">Play the portfolio reel</button>
+        <!-- The videos that circle me. Add, remove or reorder them here. -->
+        <ul class="hero__works" id="works">
+          <li><button type="button" data-poster="media/loop/chitato.jpg" data-loop="media/loop/chitato.mp4" data-video="media/chitato.mp4" data-title="Chitato, roast beef flavour" data-note="Concept ad, 18 seconds">Play the Chitato ad</button></li>
+          <li><button type="button" data-wide data-poster="media/loop/gaya.jpg" data-loop="media/loop/gaya.mp4" data-video="media/gaya.mp4" data-title="Stop showing off" data-note="Talking-head clip, 22 seconds">Play the clip Stop showing off</button></li>
+          <li><button type="button" data-poster="media/loop/tetangga.jpg" data-loop="media/loop/tetangga.mp4" data-yt="Hao20wKAXgI" data-title="The new neighbour" data-note="Animation, 374K views">Play the animation The new neighbour</button></li>
+          <li><button type="button" data-poster="media/loop/nb530.jpg" data-loop="media/loop/nb530.mp4" data-video="media/nb530.mp4" data-title="New Balance 530" data-note="Concept ad, 20 seconds">Play the New Balance ad</button></li>
+          <li><a href="https://www.tiktok.com/@fakta_unik65/video/7715364142672121106" target="_blank" rel="noopener" data-wide data-poster="media/parfum.jpg">Watch the Heaven Scent perfume ad on TikTok</a></li>
+          <li><button type="button" data-poster="media/loop/lawan.jpg" data-loop="media/loop/lawan.mp4" data-yt="ZSh0BZeYUIM" data-title="A worthy opponent" data-note="Animation, 500K views">Play the animation A worthy opponent</button></li>
+          <li><button type="button" data-poster="media/loop/burger.jpg" data-loop="media/loop/burger.mp4" data-video="media/burger.mp4" data-title="Burger King, flame grilled" data-note="Concept ad, 19 seconds">Play the Burger King ad</button></li>
+          <li><button type="button" data-wide data-poster="media/loop/salah.jpg" data-loop="media/loop/salah.mp4" data-video="media/salah.mp4" data-title="It is fine to be wrong" data-note="Talking-head clip, 38 seconds">Play the clip It is fine to be wrong</button></li>
+          <li><button type="button" data-poster="media/loop/surat.jpg" data-loop="media/loop/surat.mp4" data-yt="vxtjYNesSjU" data-title="The letter in the drawer" data-note="Animation, 155K views">Play the animation The letter in the drawer</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="ads" id="ads">
+      <div class="ads__text">
+        <h2 aria-label="Ads and motion"><span aria-hidden="true">Ad<i>s</i> &amp;<br />m<i>o</i>ti<i>o</i>n</span></h2>
+        <p>A hook, the product up close, a reason to buy. I build the shots with AI, then cut several versions so you can test which one sells.</p>
+        <a class="btn btn--quiet" href="mailto:achmadfaishal48@gmail.com?subject=Ad%20reel">Ask for the ad reel</a>
+      </div>
+
+      <button class="card card--a" type="button" data-video="media/chitato.mp4" data-title="Chitato, roast beef flavour" data-note="Concept ad, 18 seconds">
+        <span class="card__lift">
+          <span class="card__media"><img src="media/chitato.jpg" width="1080" height="1920" alt="A man bites a chip beside a bag of Chitato" /></span>
+          <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+        </span>
+        <span class="card__title">Chitato, roast beef flavour</span><span class="card__note">Concept ad, 18 seconds</span>
+      </button>
+
+      <button class="card card--b" type="button" data-video="media/burger.mp4" data-title="Burger King, flame grilled" data-note="Concept ad, 19 seconds">
+        <span class="card__lift">
+          <span class="card__media"><img src="media/burger.jpg" width="1080" height="1920" alt="A burger in front of flames" /></span>
+          <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+        </span>
+        <span class="card__title">Burger King, flame grilled</span><span class="card__note">Concept ad, 19 seconds</span>
+      </button>
+
+      <div class="ads__more">
+        <a class="card card--wide" href="https://www.tiktok.com/@fakta_unik65/video/7715364142672121106" target="_blank" rel="noopener">
+          <span class="card__lift">
+            <span class="card__media"><img src="media/parfum.jpg" width="885" height="496" loading="lazy" alt="A hand reaches for a red perfume bottle in drifting smoke" /></span>
+            <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </span>
+          <span class="card__title">Heaven Scent perfume</span><span class="card__note">Product ad, 10 seconds, opens TikTok</span>
+        </a>
+
+        <button class="card" type="button" data-video="media/nb530.mp4" data-title="New Balance 530" data-note="Concept ad, 20 seconds">
+          <span class="card__lift">
+            <span class="card__media"><img src="media/nb530.jpg" width="1080" height="1920" loading="lazy" alt="White New Balance 530 shoes on a dark background" /></span>
+            <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </span>
+          <span class="card__title">New Balance 530</span><span class="card__note">Concept ad, 20 seconds</span>
+        </button>
+
+        <button class="card" type="button" data-video="media/reel.mp4" data-title="Portfolio reel" data-note="Motion graphics, 38 seconds">
+          <span class="card__lift">
+            <span class="card__media"><img src="media/reel.jpg" width="1080" height="1920" loading="lazy" alt="A phone with videos circling it on a green and white background" /></span>
+            <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+          </span>
+          <span class="card__title">Portfolio reel</span><span class="card__note">Motion graphics, 38 seconds</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section" id="animation">
+      <header class="section__head">
+        <h2 aria-label="Animation"><span aria-hidden="true">Ani<i>m</i>at<i>i</i>on</span></h2>
+        <p>Three series, three looks. All written, generated and edited by me, for my own channel Tiny Fabel World.</p>
+      </header>
+      <div class="series">
+        <div class="series__text"><h3>Comedy series</h3><p>Bu Endang and her neighbours: recurring characters, new trouble every episode.</p></div>
+        <div class="series__grid">
+          <button class="card" type="button" data-yt="teRcTF5kV3o" data-title="The jealous neighbour" data-note="2.6M views">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/anim/teRcTF5kV3o.jpg" width="540" height="960" loading="lazy" alt="A cartoon boy in a red cap frowns" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">The jealous neighbour</span><span class="card__note">2.6M views</span>
+          </button>
+          <button class="card" type="button" data-yt="AynyCVoIG_c" data-title="Parked at our gate" data-note="2.3M views">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/anim/AynyCVoIG_c.jpg" width="540" height="960" loading="lazy" alt="Two cartoon neighbours ride a green scooter at night" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">Parked at our gate</span><span class="card__note">2.3M views</span>
+          </button>
+          <button class="card" type="button" data-yt="_yMmTQhDOtA" data-title="The guest who complains" data-note="2.3M views">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/anim/_yMmTQhDOtA.jpg" width="540" height="960" loading="lazy" alt="A cartoon boy in a red cap smirks" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">The guest who complains</span><span class="card__note">2.3M views</span>
+          </button>
+          <button class="card" type="button" data-yt="lQ7TG0qDJe8" data-title="Bu Endang again" data-note="1.3M views">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/anim/lQ7TG0qDJe8.jpg" width="540" height="960" loading="lazy" alt="A cartoon boy waits on a scooter behind a gate" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">Bu Endang again</span><span class="card__note">1.3M views</span>
+          </button>
+        </div>
+      </div>
+      <div class="series">
+        <div class="series__text"><h3>What-if history</h3><p>Take Indonesian street food to another century and see who shows up.</p></div>
+        <div class="series__grid">
+          <button class="card" type="button" data-yt="_3u4IYDROMA" data-title="Seblak in old France" data-note="36K views">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/anim/_3u4IYDROMA.jpg" width="540" height="960" loading="lazy" alt="A hooded man surrounded by a shocked crowd" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">Seblak in old France</span><span class="card__note">36K views</span>
+          </button>
+          <button class="card" type="button" data-yt="IVDqUjtFgXo" data-title="Martabak in ancient Rome" data-note="31K views">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/anim/IVDqUjtFgXo.jpg" width="540" height="960" loading="lazy" alt="A skeleton offers martabak to a surprised Roman" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">Martabak in ancient Rome</span><span class="card__note">31K views</span>
+          </button>
+          <button class="card" type="button" data-yt="EKZdxB9XBXg" data-title="Mie ayam meets Socrates" data-note="30K views">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/anim/EKZdxB9XBXg.jpg" width="540" height="960" loading="lazy" alt="A skeleton watches a man taste noodles" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">Mie ayam meets Socrates</span><span class="card__note">30K views</span>
+          </button>
+        </div>
+      </div>
+      <div class="series">
+        <div class="series__text"><h3>Explainers</h3><p>One question, one clear answer, animated from start to finish.</p></div>
+        <div class="series__grid">
+          <button class="card" type="button" data-yt="TkTkuqNuk60" data-title="Plants need cooling too" data-note="33K views">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/anim/TkTkuqNuk60.jpg" width="540" height="960" loading="lazy" alt="A cartoon boy points at a greenhouse fan" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">Plants need cooling too</span><span class="card__note">33K views</span>
+          </button>
+          <button class="card" type="button" data-yt="BN2O3Frcv0c" data-title="A farm in one empty room" data-note="25K views">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/anim/BN2O3Frcv0c.jpg" width="540" height="960" loading="lazy" alt="A cartoon boy between shelves of indoor plants" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">A farm in one empty room</span><span class="card__note">25K views</span>
+          </button>
+          <button class="card" type="button" data-yt="8KbpXg2SwtE" data-title="How an AC works" data-note="19K views">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/anim/8KbpXg2SwtE.jpg" width="540" height="960" loading="lazy" alt="A pressure gauge on a brass valve" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">How an AC works</span><span class="card__note">19K views</span>
+          </button>
+          <button class="card" type="button" data-yt="tINvpWSPV0I" data-title="Three days without water" data-note="5.5K views">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/anim/tINvpWSPV0I.jpg" width="540" height="960" loading="lazy" alt="A see-through body with a glowing heart" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">Three days without water</span><span class="card__note">5.5K views</span>
+          </button>
+        </div>
+      </div>
+      <a class="btn btn--quiet" href="https://www.youtube.com/@TinyFabelWorld" target="_blank" rel="noopener">See all videos on YouTube</a>
+    </section>
+
+    <section class="section" id="talking-head">
+      <header class="section__head">
+        <h2 aria-label="Talking-head clips"><span aria-hidden="true">Ta<i>l</i>king-h<i>e</i>ad<br />c<i>l</i>ips</span></h2>
+        <p>Pauses and slips cut out, warm dark grade, key words on screen, hand-made graphics and sound on every beat. Practice edits on existing interview footage.</p>
+      </header>
+      <div class="clips">
+          <button class="card card--wide" type="button" data-wide data-video="media/salah.mp4" data-title="It is fine to be wrong" data-note="38 seconds">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/salah.jpg" width="1280" height="720" loading="lazy" alt="A sad stick figure surrounded by red crosses" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">It is fine to be wrong</span><span class="card__note">38 seconds</span>
+          </button>
+          <button class="card card--wide" type="button" data-wide data-video="media/bohong.mp4" data-title="Stop lying to yourself" data-note="1 minute 2 seconds">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/bohong.jpg" width="1280" height="720" loading="lazy" alt="A burning match inside a clock" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">Stop lying to yourself</span><span class="card__note">1 minute 2 seconds</span>
+          </button>
+          <button class="card card--wide" type="button" data-wide data-video="media/umur.mp4" data-title="When you turn seventy" data-note="1 minute 16 seconds">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/umur.jpg" width="1280" height="720" loading="lazy" alt="A man speaks into a microphone beside large captions" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">When you turn seventy</span><span class="card__note">1 minute 16 seconds</span>
+          </button>
+          <button class="card card--wide" type="button" data-wide data-video="media/gaya.mp4" data-title="Stop showing off" data-note="22 seconds">
+            <span class="card__lift">
+              <span class="card__media"><img src="media/gaya.jpg" width="1280" height="720" loading="lazy" alt="An illustrated receipt beside the word NGUTANG in red" /></span>
+              <span class="card__play"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            </span>
+            <span class="card__title">Stop showing off</span><span class="card__note">22 seconds</span>
+          </button>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <header class="section__head">
+        <h2 aria-label="From brief to final cut"><span aria-hidden="true">Fro<i>m</i> brief<br />to <i>f</i>inal <i>c</i>ut</span></h2>
+      </header>
+      <ol class="steps">
+        <li><h3>Script and storyboard</h3><p>The idea, the hook and every shot, planned before anything is generated.</p></li>
+        <li><h3>Generate the shots</h3><p>Images first, then motion, keeping characters and light consistent.</p></li>
+        <li><h3>Voice and sound</h3><p>Voice-over, music and effects placed on the action.</p></li>
+        <li><h3>Edit and motion</h3><p>Pacing, captions and motion graphics, finished in CapCut.</p></li>
+      </ol>
+    </section>
+
+    <section class="contact" id="contact">
+      <canvas class="contact__pixels" id="pixels" aria-hidden="true"></canvas>
+      <h2 aria-label="Send me the brief"><span aria-hidden="true">SE<i>N</i>D M<i>E</i><br />T<i>H</i>E BRI<i>E</i>F</span></h2>
+      <a class="btn btn--main" href="mailto:achmadfaishal48@gmail.com">achmadfaishal48@gmail.com <span class="btn__arrow"><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+      <ul class="contact__links">
+        <li><a href="https://www.youtube.com/@TinyFabelWorld" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="https://www.tiktok.com/@fakta_unik65" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="https://www.linkedin.com/in/achmad-faishal-7527b93b8" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.instagram.com/faisallyaa" target="_blank" rel="noopener">Instagram</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Achmad Faishal</p>
+    <a href="#top">Back to top</a>
+  </footer>
+
+  <dialog class="player" id="player" aria-labelledby="player-title">
+    <video id="player-video" controls playsinline></video>
+    <iframe id="player-yt" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen hidden></iframe>
+    <div class="player__text">
+      <h2 id="player-title"></h2>
+      <p id="player-note"></p>
+      <button class="btn btn--quiet" type="button" id="player-close">Close</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="page.js"></script>
+  <script type="module" src="hero.js"></script>
+</body>
+</html>
